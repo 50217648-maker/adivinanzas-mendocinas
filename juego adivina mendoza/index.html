@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adiviná Mendoza</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2e3c6;
+text-align:center;
+color:#222;
+}
+
+header{
+background:#6b1732;
+color:white;
+padding:25px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+margin-top:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+img{
+max-width:100%;
+height:320px;
+object-fit:cover;
+border-radius:15px;
+margin:15px 0;
+}
+
+button{
+width:80%;
+padding:12px;
+margin:8px;
+border:none;
+border-radius:10px;
+background:#6b1732;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#8c2248;
+}
+
+.hidden{
+display:none;
+}
+
+#resultado{
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+}
+
+#timer{
+font-size:22px;
+font-weight:bold;
+color:#6b1732;
+margin-bottom:15px;
+}
+
+#barra{
+width:100%;
+height:25px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+#progreso{
+height:100%;
+width:0%;
+background:#6b8e23;
+}
+
+footer{
+margin-top:40px;
+background:#ddd;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍇 ADIVINÁ MENDOZA 🍷</h1>
+<p>Descubrí cuánto sabés sobre los productos y tradiciones mendocinas</p>
+</header>
+
+<div class="container">
+
+<div id="inicio" class="card">
+
+<h2>Bienvenido</h2>
+
+<p>
+Vas a enfrentarte a 8 desafíos relacionados con productos típicos de Mendoza.
+</p>
+
+<br>
+
+<p>
+Observá la imagen, leé la pista y elegí la respuesta correcta.
+</p>
+
+<br>
+
+<button onclick="iniciarJuego()">
+Comenzar Juego
+</button>
+
+</div>
+
+<div id="juego" class="card hidden">
+
+<h2 id="numero"></h2>
+
+<div id="timer">15</div>
+
+<div id="barra">
+<div id="progreso"></div>
+</div>
+
+<img id="imagen" src="" alt="Imagen del desafío">
+
+<h3 id="pista"></h3>
+
+<br>
+
+<div id="opciones"></div>
+
+<div id="resultado"></div>
+
+</div>
+
+<div id="final" class="card hidden">
+
+<h2>Juego Finalizado</h2>
+
+<h3 id="puntaje"></h3>
+
+<p id="mensaje"></p>
+
+<br>
+
+<h3>Integrantes</h3>
+
+<p>
+Thiago Alvarez<br>
+Fernan Ontiveros
+</p>
+
+<br>
+
+<h3>Fuentes consultadas</h3>
+
+<p>
+Gobierno de Mendoza<br>
+ProMendoza<br>
+Instituto Nacional de Vitivinicultura (INV)<br>
+Fondo Vitivinícola Mendoza<br>
+EMETUR Mendoza Turismo
+</p>
+
+<br>
+
+<h3>Uso de IA</h3>
+
+<p>
+Se utilizó IA para generar ideas, redactar pistas, mejorar el diseño y programar el juego.
+</p>
+
+<br>
+
+<button onclick="location.reload()">
+Volver a jugar
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>Adiviná Mendoza</h3>
+
+<p>
+Trabajo práctico sobre identidad mendocina e inteligencia artificial.
+</p>
+
+</footer>
+
+<script>
+
+const preguntas = [
+
+{
+imagen:"img/malbec.png",
+pista:"Nací entre viñedos al pie de la cordillera. Cuando llega la Vendimia soy el protagonista de la fiesta. ¿Quién soy?",
+opciones:["Aceite de oliva","Vino Malbec","Pistacho","Dulce de membrillo"],
+correcta:"Vino Malbec"
+},
+
+{
+imagen:"img/uva.png",
+pista:"Antes de convertirme en algo famoso en todo el mundo, cuelgo de una planta bajo el sol mendocino.",
+opciones:["Aceituna","Uva","Nuez","Pistacho"],
+correcta:"Uva"
+},
+
+{
+imagen:"img/aceite.png",
+pista:"Salgo de un fruto pequeño y soy infaltable en muchas cocinas cuyanas.",
+opciones:["Aceite de oliva","Chocolate","Vino","Caramelo"],
+correcta:"Aceite de oliva"
+},
+
+{
+imagen:"img/aceitunas.png",
+pista:"Puedo ser verde o negra y crezco en los olivares de nuestra provincia.",
+opciones:["Pera","Uva","Aceituna","Nuez"],
+correcta:"Aceituna"
+},
+
+{
+imagen:"img/nueces.png",
+pista:"Tengo una cáscara dura y aparezco en muchas recetas regionales.",
+opciones:["Aceituna","Nuez","Membrillo","Pistacho"],
+correcta:"Nuez"
+},
+
+{
+imagen:"img/pistachos.png",
+pista:"Soy verde por dentro y Mendoza produce gran parte de los que se consumen en Argentina.",
+opciones:["Maní","Almendra","Pistacho","Nuez"],
+correcta:"Pistacho"
+},
+
+{
+imagen:"img/membrillo.png",
+pista:"Me transforman en un dulce tradicional que acompaña quesos y postres.",
+opciones:["Chocolate","Dulce de membrillo","Mermelada","Caramelo"],
+correcta:"Dulce de membrillo"
+},
+
+{
+imagen:"img/tonel.png",
+pista:"En mí descansan miles de litros esperando convertirse en una bebida famosa en todo el mundo.",
+opciones:["Acequia","Tonel","Molino","Tinaja"],
+correcta:"Tonel"
+}
+
+];
+
+let actual = 0;
+let puntos = 0;
+let tiempo = 15;
+let intervalo;
+
+function iniciarJuego(){
+
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("juego").classList.remove("hidden");
+
+mostrarPregunta();
+
+}
+
+function mostrarPregunta(){
+
+const p = preguntas[actual];
+
+document.getElementById("numero").innerHTML =
+"Desafío " + (actual+1) + " de " + preguntas.length;
+
+document.getElementById("imagen").src = p.imagen;
+
+document.getElementById("pista").innerHTML = p.pista;
+
+document.getElementById("resultado").innerHTML = "";
+
+let opciones = document.getElementById("opciones");
+opciones.innerHTML = "";
+
+p.opciones.forEach(op => {
+
+let boton = document.createElement("button");
+
+boton.innerHTML = op;
+
+boton.onclick = () => responder(op);
+
+opciones.appendChild(boton);
+
+});
+
+document.getElementById("progreso").style.width =
+(actual/preguntas.length)*100 + "%";
+
+iniciarTemporizador();
+
+}
+
+function iniciarTemporizador(){
+
+clearInterval(intervalo);
+
+tiempo = 15;
+
+document.getElementById("timer").innerHTML = tiempo;
+
+intervalo = setInterval(() => {
+
+tiempo--;
+
+document.getElementById("timer").innerHTML = tiempo;
+
+if(tiempo <= 0){
+
+clearInterval(intervalo);
+
+document.getElementById("resultado").innerHTML =
+"⏰ ¡Se acabó el tiempo!";
+
+setTimeout(siguiente,1500);
+
+}
+
+},1000);
+
+}
+
+function responder(opcion){
+
+clearInterval(intervalo);
+
+if(opcion === preguntas[actual].correcta){
+
+puntos++;
+
+document.getElementById("resultado").innerHTML =
+"✅ ¡Correcto!";
+
+}else{
+
+document.getElementById("resultado").innerHTML =
+"❌ La respuesta correcta era: " +
+preguntas[actual].correcta;
+
+}
+
+setTimeout(siguiente,1500);
+
+}
+
+function siguiente(){
+
+actual++;
+
+if(actual < preguntas.length){
+
+mostrarPregunta();
+
+}else{
+
+finalizar();
+
+}
+
+}
+
+function finalizar(){
+
+document.getElementById("juego").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+
+document.getElementById("puntaje").innerHTML =
+"Puntaje: " + puntos + " / " + preguntas.length;
+
+let mensaje = "";
+
+if(puntos == 8){
+
+mensaje = "🏆 ¡Sos más mendocino que una acequia después del deshielo!";
+
+}else if(puntos >= 6){
+
+mensaje = "🍷 Muy bien. Se nota que conocés nuestra tierra.";
+
+}else if(puntos >= 4){
+
+mensaje = "⛰️ Vas por buen camino, pero todavía te faltan algunas vueltas por Mendoza.";
+
+}else{
+
+mensaje = "🚜 Hora de recorrer bodegas y olivares para aprender más.";
+
+}
+
+document.getElementById("mensaje").innerHTML = mensaje;
+
+}
+
+</script>
+
+</body>
+</html>
